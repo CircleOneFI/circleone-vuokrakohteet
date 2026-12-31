@@ -196,7 +196,7 @@ final class Covk_Images {
 	}
 
 	private function store( string $url, string $body, string $extension, int $listing ): int {
-		$upload = wp_upload_bits( self::file_name( $listing, $url ) . '.' . $extension, null, $body );
+		$upload = self::write( self::file_name( $listing, $url ) . '.' . $extension, $body );
 		if ( $upload['error'] ) {
 			return $this->storage_failed( (string) $upload['error'] );
 		}
@@ -236,7 +236,7 @@ final class Covk_Images {
 		}
 		$this->storage_tested = true;
 
-		$probe = wp_upload_bits( self::PREFIX . 'testi.jpg', null, 'testi' );
+		$probe = self::write( self::PREFIX . 'testi.jpg', 'testi' );
 		if ( $probe['error'] ) {
 			$this->storage_failed( (string) $probe['error'] );
 			return false;
@@ -248,6 +248,17 @@ final class Covk_Images {
 			$this->storage_failed( __( 'Tiedosto tallentui vajaana.', 'circleone-vuokrakohteet' ) );
 		}
 		return $written;
+	}
+
+	/** wp_upload_bits(), but an error also says why: WordPress leaves out what the server answered. */
+	private static function write( string $name, string $body ): array {
+		error_clear_last();
+		$file = wp_upload_bits( $name, null, $body );
+		if ( $file['error'] ) {
+			$reason        = (string) strrchr( error_get_last()['message'] ?? '', ':' ); // "fopen(...): Failed to open stream: Disk quota exceeded"
+			$file['error'] = rtrim( (string) $file['error'], '.' ) . $reason;
+		}
+		return $file;
 	}
 
 	private function storage_failed( string $error ): int {

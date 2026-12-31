@@ -357,6 +357,7 @@ function wp_is_writable( $path ) {
 function wp_upload_bits( $name, $deprecated, $bits ) {
 	$file = $GLOBALS['covk_test_dir'] . '/' . $name;
 	if ( ! is_writable( $GLOBALS['covk_test_dir'] ) ) {
+		@fopen( $file, 'wb' ); // like WordPress: the reason is silenced
 		return array( 'error' => 'Could not write file ' . $file );
 	}
 	file_put_contents( $file, $GLOBALS['wpt']['disk_space']-- > 0 ? $bits : '' );

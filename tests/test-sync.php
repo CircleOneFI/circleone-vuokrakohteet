@@ -119,6 +119,7 @@ test(
 		chmod( $GLOBALS['covk_test_dir'], 0555 );
 		$status = Covk_Sync::run();
 		assert_same( array( 'ok', 2, 0, 'storage' ), array( $status['result'], $status['added'], $status['images_saved'], $status['images_stopped'] ) );
+		assert_contains( 'kivikohde_testi.jpg: Permission denied', $status['storage']['error'] );
 		assert_same( 0, requests( 'kuvat.example.test' ) );
 		assert_same( '650 &euro; / kk', get_field( 'rent', site_listing( 8 ) ) );
 		assert_same( 1, count( log_lines() ) );
