@@ -1,0 +1,24 @@
+=== CircleOne Vuokrakohteet ===
+Contributors: teemujonkkari
+Tags: vuokrakohteet, kivi, kiinteistöt
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.4
+Stable tag: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Hakee vuokrakohteet ja niiden kuvat Kivi-kiinteistöjärjestelmästä ja pitää ne ajan tasalla.
+
+== Description ==
+
+* Synkkaus kerran tunnissa: uudet kohteet lisätään, muuttuneet päivitetään paikallaan ja poistuneet poistetaan kuvineen.
+* Vain puuttuvat kuvat ladataan. Lataus keskeytyy, kun palvelin ei pysty tallentamaan kuvia, ja syy näkyy hallinnassa.
+* Tunnukset ovat tiedostossa wp-config.php.
+
+Vaatii Advanced Custom Fields Pron ja Kiven rajapintatunnukset.
+
+== Changelog ==
+
+= 0.1.0 =
+* Ensimmäinen versio.
