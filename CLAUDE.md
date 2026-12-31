@@ -6,7 +6,7 @@ WordPress plugin: keeps rental listings and their pictures in step with the Kivi
 
 - Post type `vuokrakohde`, its address and REST base `vuokrakohteet`. The plugin registers it and the ACF group only where the site has none.
 - ACF group key, field keys, names and the form of the values (`54 m²`, `650 &euro; / kk`): themes print them as they are.
-- `realty_unique_no` identifies a listing, `indexedat` its version. A listing without a number was made by hand: never touch it.
+- `realty_unique_no` identifies a listing, `indexedat` its version. Listings only come from Kivi and are read-only on the site (`Covk_Content`); the sync never deletes a post without a number.
 - `vuokrakohde_kuvagalleria` gives picture ids and is never stored for a synced listing.
 - Picture files start with `kivikohde_`.
 

@@ -34,10 +34,8 @@ Synkkaus ajetaan kerran tunnissa WordPressin ajastuksella.
 - **Uusi kohde** lisätään ja julkaistaan.
 - **Muuttunut kohde** päivitetään paikallaan, joten sen osoite säilyy.
 - **Kivestä poistunut kohde** poistetaan kuvineen.
-- **Käsin luotuun kohteeseen**, jolla ei ole Kivi-numeroa, ei kosketa.
+- **Hallinnassa** kohteet ovat vain luettavia: niitä ei voi lisätä, muokata eikä poistaa käsin, vaan kaikki muutokset tehdään Kivessä.
 - **Kiven virhe**, täysi hakuraja tai tyhjä luettelo ei muuta mitään.
-
-Kentät ovat ACF-ryhmässä **Vuokrakohteen KIVI-tiedot**. Jos sivustolla on jo sama ryhmä tai sisältötyyppi `vuokrakohde`, lisäosa käyttää niitä.
 
 ## Kuvat
 

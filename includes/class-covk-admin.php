@@ -164,7 +164,7 @@ final class Covk_Admin {
 			$missing = $counts['saved'] < $counts['wanted'] ? ' ' . __( '(puuttuu)', 'circleone-vuokrakohteet' ) : '';
 			printf(
 				'<tr><td><a href="%1$s">%2$s</a> (%3$d)</td><td>%4$d</td><td>%5$d%6$s</td></tr>',
-				esc_url( (string) get_edit_post_link( $id ) ),
+				esc_url( (string) get_permalink( $id ) ),
 				esc_html( get_the_title( $id ) ),
 				(int) $number,
 				(int) $counts['wanted'],

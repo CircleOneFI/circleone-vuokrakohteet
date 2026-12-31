@@ -204,7 +204,7 @@ final class Covk_Sync {
 
 	/**
 	 * Listings that came from Kivi: id => number, published first and then the
-	 * newest. One without a number was made by hand and is left alone.
+	 * newest. A post without a number did not, and is never deleted.
 	 *
 	 * @return array<int, int>
 	 */

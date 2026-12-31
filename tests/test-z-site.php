@@ -19,6 +19,22 @@ test(
 );
 
 test(
+	'kohteita ei voi lisätä, muokata eikä poistaa käsin, muut sisällöt ennallaan',
+	function () {
+		register_post_type( 'vuokrakohde', array( 'capability_type' => 'page' ) ); // the theme's own
+		assert_same( 'do_not_allow', $GLOBALS['wpt']['post_types']['vuokrakohde']['capabilities']['create_posts'] );
+		$listing = wp_insert_post( array( 'post_type' => 'vuokrakohde' ) );
+		$page    = wp_insert_post( array( 'post_type' => 'page' ) );
+		$caps    = static fn( string $cap, int $id ): array => apply_filters( 'map_meta_cap', array( 'edit_pages' ), $cap, 1, array( $id ) );
+		foreach ( array( 'edit_post', 'edit_page', 'delete_post', 'delete_page' ) as $cap ) {
+			assert_same( array( 'do_not_allow' ), $caps( $cap, $listing ) );
+			assert_same( array( 'edit_pages' ), $caps( $cap, $page ) );
+		}
+		assert_same( array( 'edit_pages' ), $caps( 'read_post', $listing ) );
+	}
+);
+
+test(
 	'ajastus: tunneittain, ja vanhan synkkauksen ajastus poistuu',
 	function () {
 		assert_true( false !== wp_next_scheduled( 'covk_sync' ) );

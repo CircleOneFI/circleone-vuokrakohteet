@@ -262,7 +262,7 @@ final class WP_Post {
 	public int $menu_order        = 0;
 }
 function register_post_type( $post_type, $args = array() ) {
-	$GLOBALS['wpt']['post_types'][ $post_type ] = $args;
+	$GLOBALS['wpt']['post_types'][ $post_type ] = apply_filters( "register_{$post_type}_post_type_args", $args, $post_type );
 }
 function post_type_exists( $post_type ) {
 	return isset( $GLOBALS['wpt']['post_types'][ $post_type ] );
@@ -276,8 +276,8 @@ function get_post_type( $post = null ) {
 function get_the_title( $post = 0 ) {
 	return get_post( $post )->post_title;
 }
-function get_edit_post_link( $id ) {
-	return admin_url( 'post.php?post=' . $id );
+function get_permalink( $id ) {
+	return 'http://example.test/vuokrakohde/' . $id . '/';
 }
 function wp_insert_post( array $args, $wp_error = false ) {
 	$args = wp_unslash( $args );

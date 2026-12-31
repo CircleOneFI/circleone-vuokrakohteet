@@ -82,7 +82,7 @@ test(
 );
 
 test(
-	'poistunut kohde vie kuvansa, käsin luotu kohde ja muu kuva säilyvät',
+	'poistunut kohde vie kuvansa, numeroton kohde ja muu kuva säilyvät',
 	function () {
 		kivi_answers( array( listing( 7, array( picture( 'a', 1 ) ) ), listing( 8, array( picture( 'b', 1 ) ) ) ) );
 		Covk_Sync::run();
@@ -312,17 +312,6 @@ test(
 		foreach ( array( 'testikayttaja', 'testisalasana', base64_encode( 'testikayttaja:testisalasana' ) ) as $secret ) {
 			assert_lacks( $secret, $seen );
 		}
-	}
-);
-
-test(
-	'galleria: käsin luodun kohteen omat kuvat, tunnisteina',
-	function () {
-		$own   = wp_insert_post( array( 'post_type' => 'vuokrakohde' ) );
-		$image = old_picture( 'oma.jpg', $own );
-		assert_same( array( $image ), get_field( 'vuokrakohde_kuvagalleria', $own ) );
-		update_post_meta( $own, 'vuokrakohde_kuvagalleria', array( '99' ) );
-		assert_same( array( 99 ), get_field( 'vuokrakohde_kuvagalleria', $own ) );
 	}
 );
 

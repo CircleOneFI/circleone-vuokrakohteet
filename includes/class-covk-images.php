@@ -307,7 +307,7 @@ final class Covk_Images {
 
 	/* ------------------------------------------------------------ what WordPress and the theme ask */
 
-	/** A listing takes its pictures along, whoever deletes it: the sync, an administrator or WP-CLI. */
+	/** A listing takes its pictures along, whoever deletes it: the sync or WP-CLI. */
 	public static function delete_with_listing( int $post_id ): void {
 		if ( Covk_Content::LISTING !== get_post_type( $post_id ) ) {
 			return;
@@ -320,18 +320,14 @@ final class Covk_Images {
 	}
 
 	/**
-	 * The gallery field of a synced listing is never stored: it is always the
-	 * pictures the listing has. A listing made by hand keeps its own gallery.
+	 * The gallery field is never stored: it is always the pictures the listing
+	 * has.
 	 */
 	public static function gallery( mixed $value, mixed $post_id ): mixed {
 		if ( ! is_numeric( $post_id ) || Covk_Content::LISTING !== get_post_type( (int) $post_id ) ) {
 			return $value;
 		}
 		$listing = (int) $post_id;
-		if ( 0 === (int) get_post_meta( $listing, 'realty_unique_no', true ) ) {
-			$stored = get_post_meta( $listing, 'vuokrakohde_kuvagalleria', true );
-			return is_array( $stored ) && $stored ? array_map( 'intval', $stored ) : self::attached( $listing );
-		}
 		// While new pictures are replacing those of an earlier sync, the bigger set is shown, never both.
 		$attached = self::attached( $listing );
 		$owned    = self::owned( $listing );

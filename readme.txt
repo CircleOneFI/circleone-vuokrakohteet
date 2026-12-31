@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: advanced-custom-fields-pro
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,9 @@ Hakee vuokrakohteet ja niiden kuvat Kivi-kiinteistöjärjestelmästä ja pitää
 Vaatii Advanced Custom Fields Pron ja Kiven rajapintatunnukset.
 
 == Changelog ==
+
+= 0.1.2 =
+* Kohteet ovat hallinnassa vain luettavia: ne lisätään, muutetaan ja poistetaan Kivessä.
 
 = 0.1.1 =
 * WordPress tunnistaa, että lisäosa vaatii Advanced Custom Fields Pron.
