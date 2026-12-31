@@ -37,6 +37,26 @@ Synkkaus ajetaan kerran tunnissa WordPressin ajastuksella.
 - **Hallinnassa** kohteet ovat vain luettavia: niitä ei voi lisätä, muokata eikä poistaa käsin, vaan kaikki muutokset tehdään Kivessä.
 - **Kiven virhe**, täysi hakuraja tai tyhjä luettelo ei muuta mitään.
 
+```mermaid
+flowchart TD
+    start["Ajastus kerran tunnissa<br>tai nappi Aja synkkaus nyt"] --> busy{"Onko toinen ajo kesken?"}
+    busy -->|kyllä| stop["Ei tehdä mitään"]
+    busy -->|ei| kivi["Yksi haku Kiveen:<br>kaikki kohteet ja kuvien osoitteet"]
+    kivi --> answer{"Tuliko kunnollinen luettelo?"}
+    answer -->|kyllä| compare["Uudet lisätään, muuttuneet päivitetään,<br>poistuneet poistetaan kuvineen"]
+    answer -->|ei| keep["Kohteisiin ei kosketa"]
+    compare --> missing{"Puuttuuko kuvia?"}
+    keep --> missing
+    missing -->|ei| done["Valmis"]
+    missing -->|kyllä| probe{"Voiko palvelimelle tallentaa?"}
+    probe -->|ei| report["Lataus loppuu,<br>syy näkyy hallinnassa"]
+    probe -->|kyllä| download["Ladataan puuttuvat kuvat"]
+    download --> time{"Loppuiko aika kesken?"}
+    time -->|ei| done
+    time -->|kyllä| later["Loput ajastetaan omaan ajoonsa<br>ilman uutta hakua Kivestä"]
+    later --> probe
+```
+
 ## Kuvat
 
 Vain Kivessä julkisiksi merkityt kuvat haetaan, Kiven järjestyksessä. Pääkuvasta tulee artikkelikuva ja kansikuva. Kenttä `vuokrakohde_kuvagalleria` palauttaa kuvien tunnisteet.
