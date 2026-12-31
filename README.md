@@ -8,10 +8,10 @@ WordPress-lisäosa, joka hakee vuokrakohteet ja niiden kuvat Kivi-kiinteistöjä
 |---|---|
 | WordPress | 7.2 tai uudempi |
 | PHP | 8.4 tai uudempi |
-| Advanced Custom Fields Pro | Pakollinen |
+| Advanced Custom Fields Pro | Pakollinen, kansiossa `advanced-custom-fields-pro` |
 | Kiven rajapintatunnukset | Pakolliset |
 
-Jos jokin puuttuu, lisäosa näyttää hallinnassa ilmoituksen eikä hae mitään.
+Jos jokin puuttuu, lisäosa näyttää hallinnassa ilmoituksen eikä hae mitään. WordPress ei anna aktivoida lisäosaa ilman ACF Prota.
 
 ## Käyttöönotto
 
@@ -26,8 +26,6 @@ Jos jokin puuttuu, lisäosa näyttää hallinnassa ilmoituksen eikä hae mitää
 3. Avaa **Vuokrakohteet > Kivi-synkkaus** ja paina **Aja synkkaus nyt**.
 
 Uudet versiot näkyvät WordPressin päivityksissä. Lisäosa asentaa päivityksen vain, jos julkaisu on allekirjoitettu ylläpitäjän avaimella.
-
-Jos teemassa on ennestään Kivi-synkkaus (funktio `kivi_paivitys`), lisäosa odottaa ja pyytää poistamaan sen. Aiemmat kohteet siirtyvät lisäosalle sellaisinaan, ja niiden kuvat vaihtuvat uusiin, kun uudet on tallennettu.
 
 ## Synkkaus
 

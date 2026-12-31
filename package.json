@@ -1,6 +1,6 @@
 {
 	"name": "circleone-vuokrakohteet",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "WordPress plugin: keeps rental listings and their pictures in step with the Kivi real estate system.",
 	"author": "CircleOne / Teemu Jönkkäri",
 	"license": "GPL-2.0-or-later",
