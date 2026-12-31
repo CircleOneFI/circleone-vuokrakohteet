@@ -4,7 +4,7 @@
  * Plugin Name:       CircleOne Vuokrakohteet
  * Plugin URI:        https://github.com/CircleOneFI/circleone-vuokrakohteet
  * Description:       Hakee vuokrakohteet ja niiden kuvat Kivi-kiinteistöjärjestelmästä ja pitää ne ajan tasalla.
- * Version:           0.1.3
+ * Version:           0.1.4
  * Requires at least: 7.2
  * Requires PHP:      8.4
  * Requires Plugins:  advanced-custom-fields-pro
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COVK_VERSION', '0.1.3' );
+define( 'COVK_VERSION', '0.1.4' );
 define( 'COVK_FILE', __FILE__ );
 define( 'COVK_DIR', __DIR__ );
 

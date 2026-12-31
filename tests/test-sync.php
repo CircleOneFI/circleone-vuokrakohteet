@@ -221,6 +221,30 @@ test(
 );
 
 test(
+	'Kiven hakuraja täynnä: puuttuvat kuvat haetaan silti, vanhan synkkauksen kuvat säilyvät',
+	function () {
+		kivi_answers( array( listing( 7, array( picture( 'a', 1 ), picture( 'b', 2 ) ) ), listing( 8, array( picture( 'c', 1 ) ) ) ) );
+		Covk_Sync::run();
+		old_listing( 9, 2 );
+		wp_delete_attachment( get_field( 'vuokrakohde_kuvagalleria', site_listing( 7 ) )[0], true );
+		assert_same( array( 'b' ), shown( 7 ) );
+		requests();
+		kivi_answers( '', 429 );
+		$status = Covk_Sync::run();
+		assert_same( array( 'limit', 1, 0 ), array( $status['result'], $status['images_saved'], $status['images_failed'] ) );
+		assert_same( array( 'a', 'b' ), shown( 7 ) );
+		assert_same( 1, requests( 'kuvat.example.test' ) );
+		assert_same( 2, count( get_field( 'vuokrakohde_kuvagalleria', site_listing( 9 ) ) ) );
+
+		wp_delete_attachment( get_field( 'vuokrakohde_kuvagalleria', site_listing( 7 ) )[0], true );
+		chmod( $GLOBALS['covk_test_dir'], 0555 );
+		$problem = Covk_Admin::problem( Covk_Sync::run() );
+		assert_contains( 'hakuraja on täynnä', $problem );
+		assert_contains( ' Kuvia ei voi tallentaa kansioon', $problem );
+	}
+);
+
+test(
 	'aika loppuu: kuvat jatkuvat omalla ajollaan ilman uutta hakua Kivestä',
 	function () {
 		kivi_answers( array( listing( 7, array( picture( 'a', 1 ), picture( 'b', 2 ) ) ), listing( 8, array( picture( 'c', 1 ) ) ) ) );

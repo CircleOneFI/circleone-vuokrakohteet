@@ -45,7 +45,7 @@ Vain Kivessä julkisiksi merkityt kuvat haetaan, Kiven järjestyksessä. Pääku
 - Kun kuva ei tallennu palvelimelle, lataus loppuu siltä ajolta. Lokiin tulee yksi rivi, ja hallinnassa näkyy syy.
 - Kolme peräkkäistä latausvirhettä lopettaa latauksen samoin.
 - Jos aika loppuu, loput kuvat haetaan minuutin päästä ilman uutta hakua Kivestä.
-- Seuraava ajo yrittää puuttuvia kuvia uudelleen.
+- Seuraava ajo yrittää puuttuvia kuvia uudelleen, myös silloin, kun Kivi ei vastaa tai sen hakuraja on täynnä. Käsin poistettu kuva palaa samoin.
 
 ### Kuvat eivät tallennu
 

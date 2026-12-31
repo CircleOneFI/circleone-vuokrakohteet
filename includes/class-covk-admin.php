@@ -43,7 +43,7 @@ final class Covk_Admin {
 
 	/** What is wrong and what to do, or "". Never holds the credentials. */
 	public static function problem( array $status ): string {
-		$problem = match ( $status['result'] ?? '' ) {
+		$kivi = match ( $status['result'] ?? '' ) {
 			'old_sync'    => __( 'teemassa on vielä vanha Kivi-synkkaus. Poista sen lataus teemasta, niin tämä lisäosa aloittaa.', 'circleone-vuokrakohteet' ),
 			'credentials' => __( 'lisää tiedostoon wp-config.php vakiot CIRCLEONE_KIVI_USERNAME ja CIRCLEONE_KIVI_PASSWORD.', 'circleone-vuokrakohteet' ),
 			'login'       => __( 'Kivi ei hyväksynyt tunnuksia. Tarkista vakiot tiedostosta wp-config.php. Kohteita ei muutettu.', 'circleone-vuokrakohteet' ),
@@ -53,9 +53,11 @@ final class Covk_Admin {
 			'empty'       => __( 'Kivi antoi tyhjän luettelon. Kohteita ei poistettu.', 'circleone-vuokrakohteet' ),
 			default       => '',
 		};
-		if ( '' !== $problem ) {
-			return $problem;
-		}
+		$pictures = self::picture_problem( $status );
+		return '' === $kivi || '' === $pictures ? $kivi . $pictures : $kivi . ' ' . ucfirst( $pictures );
+	}
+
+	private static function picture_problem( array $status ): string {
 		if ( 'storage' === ( $status['images_stopped'] ?? '' ) ) {
 			return self::storage_problem( $status['storage'] );
 		}
@@ -150,6 +152,9 @@ final class Covk_Admin {
 						$status['images_saved']
 					)
 				) . '</p>';
+			} elseif ( ( $status['images_saved'] ?? 0 ) > 0 ) {
+				/* translators: %d: number of pictures */
+				echo '<p>' . esc_html( sprintf( __( 'Puuttuvia kuvia tallennettu %d.', 'circleone-vuokrakohteet' ), $status['images_saved'] ) ) . '</p>';
 			}
 			if ( 'time' === ( $status['images_stopped'] ?? '' ) ) {
 				echo '<p>' . esc_html__( 'Kuvien lataus on kesken ja jatkuu itsestään.', 'circleone-vuokrakohteet' ) . '</p>';

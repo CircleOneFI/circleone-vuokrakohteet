@@ -67,12 +67,28 @@ final class Covk_Sync {
 			static function () use ( $seconds ): array {
 				$answer = Covk_Kivi::fetch();
 				if ( 'ok' !== $answer['result'] ) {
-					return self::remember( array( 'result' => $answer['result'] ) );
+					return self::remember( array( 'result' => $answer['result'] ) + self::update_images( self::queue_missing(), $seconds ) );
 				}
 				$status = self::update_listings( $answer['listings'] );
 				return self::remember( $status + self::update_images( self::listings(), $seconds ) );
 			}
 		);
+	}
+
+	/**
+	 * Without an answer from Kivi, pictures missing from the site are still
+	 * fetched: their addresses are known from the last answer.
+	 *
+	 * @return array<int, int> Every synced listing.
+	 */
+	private static function queue_missing(): array {
+		$listings = self::listings();
+		foreach ( $listings as $id ) {
+			if ( ! Covk_Images::is_complete( $id ) ) {
+				update_post_meta( $id, Covk_Images::PENDING, '1' );
+			}
+		}
+		return $listings;
 	}
 
 	/** Pictures the last run had no time for. */
