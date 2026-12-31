@@ -133,8 +133,10 @@ function esc_attr( $text ) {
 function esc_html__( $text, $domain = 'default' ) {
 	return esc_html( $text );
 }
-function esc_url( $url ) {
-	return esc_html( $url );
+/** Like WordPress: drops characters an address cannot have, and an address of another protocol. */
+function esc_url( $url, $protocols = array( 'http', 'https' ) ) {
+	$url = str_replace( array( '"', '<', '>', ' ', '&', "'" ), array( '', '', '', '%20', '&#038;', '&#039;' ), $url );
+	return in_array( parse_url( $url, PHP_URL_SCHEME ), $protocols, true ) ? $url : '';
 }
 function admin_url( $path = '' ) {
 	return 'http://example.test/wp-admin/' . $path;

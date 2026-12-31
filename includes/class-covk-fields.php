@@ -92,7 +92,11 @@ final class Covk_Fields {
 		update_field( 'kansikuva_alaotsikko', wp_slash( implode( ', ', array_filter( array( self::text( $kivi['TOWN'] ?? '' ), self::text( $kivi['QUARTEROFTOWN'] ?? '' ) ), 'strlen' ) ) ), $listing );
 		update_field(
 			self::IMAGES,
-			array_map( static fn( array $image ): array => array( self::IMAGE_URL => wp_slash( $image['url'] ) ), Covk_Images::wanted( $kivi ) ?? array() ),
+			array_map(
+				static fn( string $url ): array => array( self::IMAGE_URL => wp_slash( $url ) ),
+				// Safe to print, like the other fields. The download uses the address as Kivi gave it.
+				array_values( array_filter( array_map( static fn( array $image ): string => esc_url( $image['url'], array( 'https' ) ), Covk_Images::wanted( $kivi ) ?? array() ) ) )
+			),
 			$listing
 		);
 	}

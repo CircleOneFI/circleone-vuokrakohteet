@@ -411,3 +411,17 @@ test(
 		assert_same( '650 &euro; / kk', get_field( 'rent', $id ) );
 	}
 );
+
+test(
+	'kuvan osoite: kenttään vain turvallinen https-osoite, lataus alkuperäisestä',
+	function () {
+		$images = array( picture( 'a?x=1&y="><b', 1 ), picture( 'b', 2 ) );
+
+		$images[1]['IMAGE_URL'] = 'javascript:alert(1)';
+		kivi_answers( array( listing( 7, $images ) ) );
+		Covk_Sync::run();
+		assert_same( array( array( 'field_5adf3feb29d99' => picture_url( 'a?x=1&#038;y=b' ) ) ), get_field( 'images', site_listing( 7 ) ) );
+		assert_same( 1, requests( 'a?x=1&y="><b' ) );
+		assert_same( 0, requests( 'javascript' ) );
+	}
+);
